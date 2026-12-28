@@ -1,0 +1,349 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>D&amp;N Automation</title>
+<meta name="claude:search" content="Website for D&N Automation, a local smart-lighting and smart-home installer in Lake Orion, Michigan. White page. Pick a room (Bedroom, Man Cave, Kitchen), start from a level or from scratch, add bulbs, light strips, sensors, speakers and other add-ons, see a running total, and send a service request.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Plain white page, black text, one small amber detail. Pictures do the selling. */
+:root{--bg:#FFFFFF;--fg:#15171A;--muted:#5B6168;--rule:#E6E7E9;--soft:#F5F5F6;--accent:#B86E00;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body.inroom{padding-bottom:110px}
+.wrap{max-width:920px;margin:0 auto}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.1;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(1.5rem,3.4vw,1.9rem);line-height:1.2;font-weight:700;letter-spacing:-.02em;margin-bottom:28px}
+h3{font-size:1.1rem;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px}
+.logo{font-weight:700;text-decoration:none;font-size:1.05rem;letter-spacing:-.01em}
+.logo i{font-style:normal;color:var(--accent)}
+nav{display:flex;gap:22px}
+nav a{font-size:.92rem;color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--fg)}
+.small{font-size:.9rem;color:var(--muted)}
+.btn{display:inline-block;background:var(--fg);color:#fff;font:600 1rem var(--body);padding:13px 22px;border-radius:6px;text-decoration:none;border:1px solid var(--fg);cursor:pointer}
+.btn:hover{background:#2B2F35}
+.btn.ghost{background:#fff;color:var(--fg);border-color:#C9CBCF}
+.btn.ghost:hover{background:var(--soft)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{padding:56px 0 40px}
+.where{font-size:.9rem;color:var(--muted);margin-bottom:14px}
+.lead{color:var(--muted);max-width:32em;margin:20px 0 28px;font-size:1.1rem}
+.heroimg{width:100%;display:block;border-radius:8px;aspect-ratio:16/9;object-fit:cover;background:var(--soft);margin-top:36px}
+.cap{font-size:.8rem;color:var(--muted);margin-top:8px}
+section{padding:64px 0 0}
+.room{display:grid;grid-template-columns:5fr 6fr;gap:28px;align-items:center;padding:0 0 40px}
+.room img{width:100%;display:block;border-radius:8px;aspect-ratio:16/9;object-fit:cover;background:var(--soft)}
+.room h3{font-size:1.35rem;margin-bottom:6px}
+.room p{color:var(--muted)}
+.price{margin-top:14px;font-weight:600}
+.price span{font-weight:400;color:var(--muted);font-size:.9rem}
+.room .go{display:inline-block;margin-top:14px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent)}
+.modes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.modes li{padding:16px 0;border-top:1px solid var(--rule)}
+.modes b{display:block;font-weight:600}
+.modes span{color:var(--muted);font-size:.95rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s) ".";color:var(--accent);font-weight:700;display:block;margin-bottom:4px}
+.steps p{color:var(--muted);font-size:.97rem;margin-top:4px}
+.noreview{background:var(--soft);border-radius:8px;padding:28px;max-width:34em}
+.noreview p{color:var(--muted);margin:8px 0 18px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+blockquote{margin:0;padding:22px;border:1px solid var(--rule);border-radius:8px}
+blockquote footer{margin-top:12px;font-size:.88rem;color:var(--muted)}
+form{display:grid;gap:16px;max-width:500px}
+label{display:grid;gap:6px;font-size:.88rem;font-weight:600}
+select,input,textarea{font:400 1rem var(--body);color:var(--fg);background:#fff;border:1px solid #C9CBCF;border-radius:6px;padding:11px 12px;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.out{margin-top:24px;max-width:500px}
+.out textarea{min-height:130px;font-size:.93rem}
+.hint{color:var(--muted);font-size:.9rem;margin-top:8px}
+footer.site{margin-top:72px;border-top:1px solid var(--rule);padding:24px 0 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:.88rem}
+
+/* room builder */
+.back{display:inline-block;margin:8px 0 28px;color:var(--muted);text-decoration:none;font-size:.92rem}
+.back:hover{color:var(--fg)}
+.rhead p{color:var(--muted);margin-top:12px;max-width:34em}
+.step{margin-top:48px}
+.step>h2{margin-bottom:6px}
+.step>.small{margin-bottom:20px}
+.lvls{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.lvl{text-align:left;font:400 .95rem/1.4 var(--body);color:var(--fg);background:#fff;border:1px solid #C9CBCF;border-radius:8px;padding:14px;cursor:pointer}
+.lvl b{display:block;font-size:1rem}
+.lvl .t{display:block;margin-top:6px;font-weight:600}
+.lvl .n{display:block;margin-top:4px;color:var(--muted);font-size:.82rem}
+.lvl:hover{border-color:var(--fg)}
+.lvl[aria-pressed=true]{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg);background:var(--soft)}
+.lnote{margin-top:14px;color:var(--muted);font-size:.93rem;min-height:1.5em}
+.grp{margin-top:34px}
+.grp h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+.item{display:grid;grid-template-columns:1fr auto auto;gap:6px 20px;align-items:center;padding:16px 0;border-top:1px solid var(--rule)}
+.item .nm{font-weight:600}
+.item .md{display:block;color:var(--muted);font-size:.85rem;font-weight:400}
+.item .ds{grid-column:1;color:var(--muted);font-size:.92rem}
+.item .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:.72rem;border:1px solid var(--rule);border-radius:999px;padding:1px 9px;color:var(--muted)}
+.tag.add{border-color:var(--accent);color:var(--accent)}
+.tag.pro{background:var(--soft)}
+.pr{font-weight:600;white-space:nowrap;text-align:right;min-width:62px}
+.pr small{display:block;font-weight:400;color:var(--muted);font-size:.75rem}
+.stp{display:flex;align-items:center;gap:2px;border:1px solid #C9CBCF;border-radius:6px}
+.stp button{width:38px;height:38px;border:0;background:transparent;font:600 1.2rem var(--body);cursor:pointer;color:var(--fg)}
+.stp button:hover{background:var(--soft)}
+.stp button:disabled{color:#B5B8BD;cursor:default;background:transparent}
+.stp output{min-width:26px;text-align:center;font-weight:600}
+.item.on .nm{color:var(--fg)}
+.item:not(.on) .nm{font-weight:500}
+.sendbox{max-width:520px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);z-index:5;
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bar .in{max-width:920px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.bar .tot{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.bar .sub{font-size:.8rem;color:var(--muted)}
+[hidden]{display:none!important}
+@media (max-width:680px){
+  .room{grid-template-columns:1fr;gap:14px}.modes{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:22px}.two{grid-template-columns:1fr}
+  nav a:not(.keep){display:none}.hero{padding-top:36px}section{padding-top:48px}
+  .lvls{grid-template-columns:1fr 1fr}
+  .item{grid-template-columns:1fr auto}.item .stp{grid-column:2;grid-row:1}.item .pr{grid-column:1;text-align:left;grid-row:3}
+  .item .ds{grid-column:1/-1}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top">D<i>&amp;</i>N Automation</a>
+    <nav><a href="#packages">Packages</a><a href="#lights">What it does</a><a href="#reviews">Reviews</a><a class="keep" href="#quote">Get a quote</a></nav>
+  </header>
+
+  <main id="home">
+    <div class="hero" id="top">
+      <p class="where">Lake Orion, Michigan</p>
+      <h1>We install smart lights and make them work.</h1>
+      <p class="lead">Bulbs, light strips, sensors and wall tablets. We put them in, connect them to your phone or voice assistant, and set them to come back on by themselves after a power outage.</p>
+      <a class="btn" href="#packages">Build your room</a> <a class="btn ghost" href="#quote">Get a quote</a>
+      <img class="heroimg" src="img/bedroom.jpg" alt="Illustration of a bedroom with warm smart lights over the bed, on the bedside lamps and along the ceiling">
+      <p class="cap">Illustration of a finished bedroom. Photos of our own installs are coming.</p>
+    </div>
+
+    <section id="packages">
+      <h2>Pick a room and build it</h2>
+      <div id="homerooms"></div>
+      <p class="cap" style="margin-top:0">Start from a level or from scratch, then add what you want. You see the total as you go.</p>
+    </section>
+
+    <section id="lights">
+      <h2>What the lights can do</h2>
+      <ul class="modes">
+        <li><b>Cleaning mode</b><span>Every light goes bright white so you can see the dirt.</span></li>
+        <li><b>Wake-up mode</b><span>Lights come up slowly before your alarm.</span></li>
+        <li><b>Red light mode</b><span>Cuts out blue light when you're winding down for the night.</span></li>
+        <li><b>Game day and vibe mode</b><span>Custom light scenes for sports, movies or just relaxing.</span></li>
+      </ul>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>We look at the room</h3><p>In person or on a video call. You tell us what bugs you about your lights now.</p></li>
+        <li><h3>We install it</h3><p>We set up the devices, connect them, and test every scene before we leave.</p></li>
+        <li><h3>We show you how</h3><p>We go through the app and voice commands with you so you're not left guessing.</p></li>
+      </ol>
+    </section>
+
+    <section id="reviews">
+      <h2>Reviews</h2>
+      <div id="testi"></div>
+    </section>
+
+    <section id="quote">
+      <h2>Not sure which room? Ask us.</h2>
+      <form id="qf">
+        <div class="two">
+          <label for="room">Room<select id="room"></select></label>
+          <label for="level">Level<select id="level"><option>Level 1</option><option>Level 2</option><option>Level 3</option><option>Not sure yet</option></select></label>
+        </div>
+        <label for="name">Your name<input id="name" autocomplete="name"></label>
+        <label for="notes">Anything else we should know<textarea id="notes" rows="3" placeholder="What you have now, what you want to fix"></textarea></label>
+        <div><button class="btn" type="submit">Make my request</button></div>
+      </form>
+      <div class="out" id="out" hidden>
+        <label for="msg">Your request<textarea id="msg" readonly></textarea></label>
+        <div style="margin-top:12px"><button class="btn ghost" id="copy" type="button">Copy it</button></div>
+        <p class="hint" id="where"></p>
+      </div>
+    </section>
+  </main>
+
+  <main id="roomview" hidden>
+    <a class="back" href="#packages">← All rooms</a>
+    <div class="rhead"><h1 id="rname"></h1><p id="rblurb"></p></div>
+    <img class="heroimg" id="rimg" alt="" style="margin-top:28px">
+    <p class="cap">Illustration. Your finished room will look different.</p>
+
+    <div class="step">
+      <h2>1. Start with a level</h2>
+      <p class="small">Each level includes the one before it. You can change anything after you pick.</p>
+      <div class="lvls" id="lvls"></div>
+      <p class="lnote" id="lnote"></p>
+    </div>
+
+    <div class="step">
+      <h2>2. Add or remove</h2>
+      <p class="small">Use the + and − buttons. Add-ons are things that aren't in any level.</p>
+      <div id="groups"></div>
+    </div>
+
+    <div class="step" id="send">
+      <h2>3. Request service</h2>
+      <p class="small">Add your name, then copy the request and send it to us. Prices are estimates. We confirm the final price before any work.</p>
+      <div class="sendbox">
+        <form id="rf" style="gap:14px" onsubmit="return false">
+          <label for="rname2">Your name<input id="rname2" autocomplete="name"></label>
+          <label for="rnotes">Anything else we should know<textarea id="rnotes" rows="3" placeholder="Your address area, what you have now, when you want it done"></textarea></label>
+        </form>
+        <label for="rmsg" style="margin-top:16px">Your request<textarea id="rmsg" readonly style="min-height:200px;font-size:.9rem"></textarea></label>
+        <div style="margin-top:12px"><button class="btn" id="rcopy" type="button">Copy request</button></div>
+        <p class="hint" id="rwhere"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site"><span>D&amp;N Automation · Lake Orion, Michigan</span><span id="contactline"></span></footer>
+</div>
+
+<div class="bar" id="bar" hidden><div class="in">
+  <div><div class="tot" id="tot">$0</div><div class="sub" id="sub"></div></div>
+  <a class="btn" id="reqbtn" href="#send">Request service</a>
+</div></div>
+
+<script>
+/* Fill in real contact details. Leave blank until you have them. */
+const CONFIG={ phone:"", email:"" };
+/* Setup labor, dollars per hour. Each device has an estimated setup time. Change this to change every price. */
+const RATE=75;
+/* Add a real customer quote only with their OK: {text:"", who:"Name, town"} */
+const TESTIMONIALS=[];
+const DATA={"P":{"hue_wc":{"n":"Philips Hue White & Color Ambiance A19","m":"E26, 1100 lumen, 75 W equivalent","p":45,"h":0.1,"pro":0,"g":"Lights"},"caseta_kit":{"n":"Lutron Caseta Dimmer + Pico Remote Kit","m":"P-PKG1W-WH-R, 150 W LED","p":74.95,"h":0,"pro":1,"g":"Controls and hubs"},"caseta_bridge":{"n":"Lutron Caseta Smart Bridge","m":"L-BDG2-WH","p":80,"h":0.3,"pro":0,"g":"Controls and hubs"},"kasa":{"n":"TP-Link Kasa Smart Plug Mini","m":"KP125M, Matter","p":12,"h":0.1,"pro":0,"g":"Controls and hubs"},"hue_strip":{"n":"Philips Hue Lightstrip Plus","m":"2 m (80 in), White & Color","p":70,"h":0.5,"pro":0,"g":"Lights"},"hue_bridge":{"n":"Philips Hue Bridge","m":"Plugs into your router by Ethernet","p":60,"h":0.3,"pro":0,"g":"Controls and hubs"},"hue_motion":{"n":"Philips Hue Motion Sensor","m":"Indoor, battery powered","p":40,"h":0.2,"pro":0,"g":"Sensors"},"caseta_shade":{"n":"Lutron Caseta Smart Shade, blackout","m":"Up to 48 x 80 in, roller","p":429,"h":0.75,"pro":0,"g":"Extras"},"echo_hub":{"n":"Amazon Echo Hub","m":"8-inch smart home control panel","p":180,"h":0.5,"pro":0,"g":"Controls and hubs"},"fp2":{"n":"Aqara Presence Sensor FP2","m":"Wi-Fi, mmWave radar","p":85,"h":0.4,"pro":0,"g":"Sensors"},"era100":{"n":"Sonos Era 100","m":"Wi-Fi speaker, stereo pair","p":219,"h":0.5,"pro":0,"g":"Sound and screens"},"hue_wa":{"n":"Philips Hue White Ambiance A19","m":"E26, tunable white","p":30,"h":0.1,"pro":0,"g":"Lights"},"nest_hub":{"n":"Google Nest Hub (2nd gen)","m":"7-inch smart display","p":99.99,"h":0.4,"pro":0,"g":"Controls and hubs"},"nano":{"n":"Nanoleaf Shapes Hexagons Starter Kit","m":"7 light panels","p":200,"h":1,"pro":0,"g":"Lights"},"tv55":{"n":"55-inch 4K TV","m":"TCL QM-series, or your own TV","p":350,"h":1,"pro":0,"g":"Sound and screens"},"mount":{"n":"Sanus VLF728 full-motion mount","m":"Hides cables behind the wall","p":80,"h":1.5,"pro":0,"g":"Sound and screens"},"yam":{"n":"Yamaha SR-B40A soundbar","m":"Dolby Atmos, wireless subwoofer","p":350,"h":1,"pro":0,"g":"Sound and screens"},"govee":{"n":"Govee TV Backlight 3","m":"Camera-based color sync","p":109.99,"h":0.75,"pro":0,"g":"Lights"},"tv75":{"n":"75-inch 4K TV","m":"TCL QM-series, or your own TV","p":650,"h":1.5,"pro":0,"g":"Sound and screens"},"avr670":{"n":"Denon AVR-S670H receiver","m":"5.2 channel, 8K, HEOS","p":500,"h":2,"pro":0,"g":"Sound and screens"},"klipsch":{"n":"Klipsch Reference Theater Pack","m":"5.1 speaker system","p":500,"h":2.5,"pro":0,"g":"Sound and screens"},"hue_sync75":{"n":"Hue Play HDMI Sync Box 8K + Play gradient lightstrip","m":"75-inch TV bundle","p":679.23,"h":1.5,"pro":0,"g":"Lights"},"epson":{"n":"Epson Home Cinema 3800 projector","m":"4K PRO-UHD","p":1300,"h":3,"pro":0,"g":"Sound and screens"},"screen":{"n":"Elite Screens Aeon 100-inch screen","m":"Fixed frame, 16:9","p":600,"h":2,"pro":0,"g":"Sound and screens"},"avr770":{"n":"Denon AVR-S770H receiver","m":"7.2 channel, Dolby Atmos","p":700,"h":2,"pro":0,"g":"Sound and screens"},"klipsch_atmos":{"n":"Klipsch R-40SA Atmos speakers","m":"Pair, ceiling-firing","p":300,"h":1.5,"pro":0,"g":"Sound and screens"},"gik":{"n":"GIK Acoustics 242 panels","m":"Acoustic wall panels","p":120,"h":0.3,"pro":0,"g":"Sound and screens"},"rack":{"n":"Wall AV rack and in-wall cable kit","m":"Equipment hidden, wiring concealed","p":250,"h":3,"pro":0,"g":"Sound and screens"},"pendant":{"n":"Pendant light fixtures (your choice)","m":"Each fits a Hue A19 bulb","p":150,"h":0,"pro":1,"g":"Lights"},"moen_det":{"n":"Moen Flo Smart Water Detector","m":"Wi-Fi leak sensor","p":50,"h":0.3,"pro":0,"g":"Sensors"},"moen_faucet":{"n":"Moen Arbor touchless faucet","m":"MotionSense Wave","p":450,"h":0,"pro":1,"g":"Extras"},"moen_flo":{"n":"Moen Flo Smart Water Shutoff","m":"Automatic main valve","p":500,"h":0,"pro":1,"g":"Extras"},"sonos_amp":{"n":"Sonos Amp","m":"Powers the ceiling speakers","p":699,"h":1,"pro":0,"g":"Sound and screens"},"sonance":{"n":"Sonos Architectural by Sonance ceiling speakers","m":"In-ceiling, pair","p":500,"h":2.5,"pro":0,"g":"Sound and screens"}},"rooms":[{"key":"bedroom","name":"Bedroom","headline":"Wake up gently. Wind down easily.","blurb":"Warm light, a shade that opens on schedule and a glow that lights your way at night.","img":"img/bedroom-dim.jpg","homeText":"Lamps that brighten slowly in the morning and dim down warm at night, from your phone or your voice.","levels":[{"name":"Essential","note":"Hue bulbs connect by Bluetooth at this level. Two scenes: Wake up and Wind down.","items":[["hue_wc",4],["caseta_kit",1],["caseta_bridge",1],["kasa",2]]},{"name":"Enhanced","note":"Keeps everything from Level 1.","items":[["hue_wc",4],["caseta_kit",1],["caseta_bridge",1],["kasa",2],["hue_strip",2],["hue_bridge",1],["hue_motion",1],["caseta_shade",1]]},{"name":"Premium","note":"Keeps everything from Levels 1 and 2. Circadian lighting and the sunrise alarm are programmed in the Hue app.","items":[["hue_wc",4],["caseta_kit",1],["caseta_bridge",1],["kasa",2],["hue_strip",2],["hue_bridge",1],["hue_motion",1],["caseta_shade",1],["echo_hub",1],["fp2",1],["era100",2],["hue_strip",3]]}],"list":[{"id":"hue_wc","desc":"Bedside lamps and overhead fixtures. Full color and white.","lvl":1},{"id":"caseta_kit","desc":"Dims the main light from the wall. Remote for the bed.","lvl":1},{"id":"caseta_bridge","desc":"Links the dimmer to your phone and voice assistant.","lvl":1},{"id":"kasa","desc":"Fan, charger or lamp on a schedule.","lvl":1},{"id":"hue_strip","desc":"Headboard cove glow and an under-bed glow strip.","lvl":2},{"id":"hue_bridge","desc":"Runs the schedules, scenes and sensors.","lvl":2},{"id":"hue_motion","desc":"Turns the under-bed glow on at night when you stand.","lvl":2},{"id":"caseta_shade","desc":"Wire-free blackout shade on your main window.","lvl":2},{"id":"echo_hub","desc":"Wall panel for lights, shade, music and cameras.","lvl":3},{"id":"fp2","desc":"Lights follow you in and out of the room.","lvl":3},{"id":"era100","desc":"Stereo sound for music, news and your alarm.","lvl":3},{"id":"hue_wa","desc":"Tunable white bulb. Warm for evening, cool for morning.","lvl":0},{"id":"nest_hub","desc":"Small screen by the bed for alarms, music and lights.","lvl":0},{"id":"nano","desc":"Wall light panels for a custom accent wall.","lvl":0}]},{"key":"man-cave","name":"Man Cave","headline":"Movie night with one tap.","blurb":"A big screen, real surround sound and lighting that sets the mood.","img":"img/mancave.jpg","homeText":"Lights that match what's on the TV, scenes for game day and movie night, and a tablet on the wall to run it.","levels":[{"name":"Essential","note":"One-button Game on scene turns on the TV, soundbar and lights.","items":[["tv55",1],["mount",1],["yam",1],["govee",1],["kasa",2]]},{"name":"Enhanced","note":"Replaces the 55-inch TV, soundbar and Govee backlight from Level 1.","items":[["mount",1],["kasa",2],["tv75",1],["avr670",1],["klipsch",1],["hue_sync75",1],["hue_strip",4],["echo_hub",1],["hue_bridge",1]]},{"name":"Premium","note":"Replaces the 75-inch TV and Level 2 receiver.","items":[["kasa",2],["klipsch",1],["hue_sync75",1],["hue_strip",4],["echo_hub",1],["epson",1],["screen",1],["avr770",1],["klipsch_atmos",1],["gik",6],["nano",1],["caseta_shade",1],["rack",1],["hue_bridge",1]]}],"list":[{"id":"tv55","desc":"4K picture for games, sports and movies.","lvl":1},{"id":"mount","desc":"Full-motion mount with the cables hidden in the wall.","lvl":1},{"id":"yam","desc":"Soundbar with a wireless subwoofer and Dolby Atmos.","lvl":1},{"id":"govee","desc":"Colored glow behind the TV that matches the picture.","lvl":1},{"id":"kasa","desc":"Powers the console and the power strip on a schedule.","lvl":1},{"id":"tv75","desc":"Bigger screen. Replaces the 55-inch TV.","lvl":2},{"id":"avr670","desc":"Runs the TV, console and speakers from one remote.","lvl":2},{"id":"klipsch","desc":"Front, center, surround speakers and a subwoofer.","lvl":2},{"id":"hue_sync75","desc":"Lights follow the screen. Replaces the Govee backlight.","lvl":2},{"id":"hue_strip","desc":"Color-changing ceiling cove, 8 m, plus a Hue Bridge.","lvl":2},{"id":"echo_hub","desc":"Wall panel for lights, scenes and music.","lvl":2},{"id":"hue_bridge","desc":"Runs the light strips and the sync box.","lvl":2},{"id":"epson","desc":"100-inch picture. Replaces the TV.","lvl":3},{"id":"screen","desc":"Fixed-frame screen with a cinema-grade surface.","lvl":3},{"id":"avr770","desc":"Adds Dolby Atmos. Replaces the Level 2 receiver.","lvl":3},{"id":"klipsch_atmos","desc":"Sound from above for movies and games.","lvl":3},{"id":"gik","desc":"Acoustic panels that cut echo in the room.","lvl":3},{"id":"nano","desc":"Wall light panels with custom scenes.","lvl":3},{"id":"caseta_shade","desc":"Blackout shade for daytime movies.","lvl":3},{"id":"rack","desc":"Equipment racked out of sight, wiring concealed.","lvl":3},{"id":"hue_wc","desc":"Color bulb for lamps and overhead fixtures.","lvl":0},{"id":"hue_motion","desc":"Turns the lights on when you walk in.","lvl":0},{"id":"nest_hub","desc":"Small screen for timers, music and lights.","lvl":0}]},{"key":"kitchen","name":"Kitchen","headline":"Cook in better light.","blurb":"Bright, even light and a control panel for timers, music and recipes.","img":"img/kitchen.jpg","homeText":"Bright light for cooking, softer light for dinner, and a tablet on the counter for timers and the lights.","levels":[{"name":"Essential","note":"Two scenes: Cooking and Cleanup. Alexa home? We install an Echo Show 8 instead.","items":[["hue_strip",2],["hue_bridge",1],["nest_hub",1],["kasa",2]]},{"name":"Enhanced","note":"Keeps everything from Level 1. Voice timers and a shared shopping list are set up on the panel.","items":[["hue_strip",2],["hue_bridge",1],["nest_hub",1],["kasa",2],["pendant",2],["hue_wa",2],["echo_hub",1],["moen_det",3],["moen_faucet",1]]},{"name":"Premium","note":"We link the connected appliances you own (Samsung, LG, GE, Bosch) so alerts show on one screen. New appliances are quoted separately.","items":[["hue_strip",2],["hue_bridge",1],["nest_hub",1],["kasa",2],["pendant",2],["hue_wa",2],["echo_hub",1],["moen_det",3],["moen_faucet",1],["hue_strip",4],["hue_motion",1],["moen_flo",1],["sonos_amp",1],["sonance",1]]}],"list":[{"id":"hue_strip","desc":"Under-cabinet light across the whole counter.","lvl":1},{"id":"hue_bridge","desc":"Runs the scenes and links to Apple, Google and Alexa.","lvl":1},{"id":"nest_hub","desc":"Timers, recipes, music and voice control.","lvl":1},{"id":"kasa","desc":"Coffee maker and small appliances on a schedule.","lvl":1},{"id":"pendant","desc":"Lights over the counter or island.","lvl":2},{"id":"hue_wa","desc":"Bulbs for the pendants. Warm to cool white.","lvl":2},{"id":"echo_hub","desc":"Wall panel that runs the whole kitchen.","lvl":2},{"id":"moen_det","desc":"Leak alerts at the sink, dishwasher and fridge line.","lvl":2},{"id":"moen_faucet","desc":"Touchless faucet. Wave to start the water.","lvl":2},{"id":"hue_motion","desc":"Pantry light that turns on when you open the door.","lvl":3},{"id":"moen_flo","desc":"Shuts the water off automatically if a leak is found.","lvl":3},{"id":"sonos_amp","desc":"Powers the ceiling speakers. Control from your phone.","lvl":3},{"id":"sonance","desc":"Whole-kitchen music from the ceiling.","lvl":3},{"id":"hue_wc","desc":"Color bulb for kitchen fixtures.","lvl":0},{"id":"fp2","desc":"Turns the lights on when you walk in, even with full hands.","lvl":0},{"id":"caseta_kit","desc":"Dimmer for the main kitchen light.","lvl":0},{"id":"era100","desc":"Speaker for music and announcements.","lvl":0}]}]};
+
+const $=id=>document.getElementById(id);
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const P=DATA.P, GROUPS=["Lights","Controls and hubs","Sensors","Sound and screens","Extras"];
+
+function calc(q){
+  let dev=0,hrs=0,pro=0;
+  for(const id in q){const n=q[id]||0;if(!n)continue;dev+=P[id].p*n;if(P[id].pro)pro+=n;else hrs+=P[id].h*n;}
+  const d=Math.round(dev),s=Math.round(hrs*RATE);
+  return {dev:d,setup:s,total:d+s,pro};
+}
+const presetQ=(room,l)=>{const o={};room.levels[l].items.forEach(([id,q])=>o[id]=q);return o};
+const emptyQ=()=>({});
+const sameQ=(a,b)=>{const k=new Set([...Object.keys(a),...Object.keys(b)]);for(const i of k)if((a[i]||0)!==(b[i]||0))return false;return true};
+
+/* ---------- home ---------- */
+$("homerooms").innerHTML=DATA.rooms.map(r=>{
+  const c0=calc(presetQ(r,0)),from=c0.total,extra=c0.pro?" · licensed pro wiring extra":"";
+  return `<div class="room"><a href="#${r.key}"><img src="${r.img}" alt="Illustration of a ${r.name.toLowerCase()} with smart lighting" loading="lazy"></a>
+  <div><h3>${r.name}</h3><p>${r.homeText}</p>
+  <p class="price">From ${money(from)} <span>· Level 1, setup included${extra}</span></p>
+  <a class="go" href="#${r.key}">Build your ${r.name.toLowerCase()}</a></div></div>`}).join("");
+$("room").innerHTML=DATA.rooms.map(r=>`<option>${r.name}</option>`).join("")+"<option>Other room</option>";
+if(TESTIMONIALS.length){
+  $("testi").innerHTML='<div class="quotes">'+TESTIMONIALS.map(t=>`<blockquote><p>“${t.text}”</p><footer>${t.who}</footer></blockquote>`).join("")+"</div>";
+}else{
+  $("testi").innerHTML=`<div class="noreview"><h3>No reviews yet</h3>
+  <p>We just started. Our first few customers get a lower setup price, and what they say about us will go here.</p>
+  <a class="btn" href="#quote">Ask about the first-customer price</a></div>`;
+}
+const contact=[CONFIG.phone,CONFIG.email].filter(Boolean).join(" · ");
+$("contactline").textContent=contact;
+const whereTxt=contact?("Send this to "+contact+"."):"Copy this and text or email it to us.";
+$("where").textContent=whereTxt;$("rwhere").textContent=whereTxt;
+$("qf").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nm=$("name").value.trim()||"(name)",notes=$("notes").value.trim();
+  $("msg").value=`Hi, I'd like a quote from D&N Automation.\nRoom: ${$("room").value}\nLevel: ${$("level").value}\nName: ${nm}`+(notes?`\nNotes: ${notes}`:"");
+  $("out").hidden=false;
+});
+async function copyFrom(btn,ta){try{await navigator.clipboard.writeText(ta.value);btn.textContent="Copied"}catch(_){ta.removeAttribute("readonly");ta.select();btn.textContent="Select and copy"}}
+$("copy").addEventListener("click",()=>copyFrom($("copy"),$("msg")));
+
+/* ---------- room builder ---------- */
+let R=null,Q={},base=0,picked=null; // picked: 0,1,2 level index, or "empty"
+function buildRoom(r){
+  R=r;Q=presetQ(r,0);base=0;picked=0;
+  $("rname").textContent=r.name;$("rblurb").textContent=r.blurb;
+  document.title=r.name+" · D&N Automation";
+  const lv=r.levels.map((L,i)=>`<button type="button" class="lvl" data-l="${i}" aria-pressed="false"><b>Level ${i+1}</b>${L.name}<span class="t" data-t="${i}"></span><span class="n">${r.levels[i].items.reduce((s,x)=>s+x[1],0)} devices</span></button>`).join("")
+   +`<button type="button" class="lvl" data-l="empty" aria-pressed="false"><b>Build my own</b>Start empty<span class="t" data-t="empty">$0</span><span class="n">Add what you want</span></button>`;
+  $("lvls").innerHTML=lv;
+  const byG={};r.list.forEach(it=>{(byG[P[it.id].g]=byG[P[it.id].g]||[]).push(it)});
+  $("groups").innerHTML=GROUPS.filter(g=>byG[g]).map(g=>`<div class="grp"><h3>${g}</h3>`+byG[g].map(it=>{
+    const p=P[it.id];
+    const tags=(it.lvl?`<span class="tag">In Level ${it.lvl}+</span>`:`<span class="tag add">Add-on</span>`)+(p.pro?`<span class="tag pro">Licensed pro, quoted separately</span>`:"");
+    return `<div class="item" data-id="${it.id}"><div><div class="nm">${p.n}<span class="md">${p.m}</span></div><div class="tags">${tags}</div></div>
+    <div class="pr">${money(p.p)}<small>each</small></div>
+    <div class="stp"><button type="button" data-d="-1" aria-label="Remove one ${p.n}">−</button><output>0</output><button type="button" data-d="1" aria-label="Add one ${p.n}">+</button></div>
+    <div class="ds">${it.desc}</div></div>`}).join("")+`</div>`).join("");
+  $("lvls").querySelectorAll("[data-t]").forEach(el=>{const k=el.dataset.t;if(k!=="empty")el.textContent=money(calc(presetQ(r,+k)).total)});
+  update();
+}
+function setImg(){const i=(typeof picked==="number"?picked:base)+1;$("rimg").src=`img/${R.key}-${i}.jpg`;$("rimg").alt=`Illustration of a ${R.name.toLowerCase()} at Level ${i}`}
+function matchedLevel(){for(let i=0;i<3;i++)if(sameQ(Q,presetQ(R,i)))return i;return Object.keys(Q).every(k=>!Q[k])?"empty":null}
+function update(){
+  document.querySelectorAll(".item").forEach(el=>{const n=Q[el.dataset.id]||0;el.querySelector("output").textContent=n;el.classList.toggle("on",n>0);el.querySelector('[data-d="-1"]').disabled=n<=0;el.querySelector('[data-d="1"]').disabled=n>=9});
+  const m=matchedLevel();
+  document.querySelectorAll(".lvl").forEach(b=>{const l=b.dataset.l;b.setAttribute("aria-pressed",String(m!==null&&String(m)===l))});
+  if(typeof m==="number"){base=m;picked=m}else if(m==="empty"){picked="empty"}else{picked=null}
+  $("lnote").textContent=typeof m==="number"?R.levels[m].note:(m==="empty"?"Nothing selected yet. Add what you want below.":"Custom. You changed the level, so this is your own build.");
+  setImg();
+  const c=calc(Q);
+  $("tot").textContent=money(c.total);
+  $("sub").textContent=`Devices ${money(c.dev)} + setup ${money(c.setup)}`+(c.pro?" · licensed pro work extra":"");
+  $("rmsg").value=summary(c);
+}
+function summary(c){
+  const nm=$("rname2").value.trim()||"(name)",nt=$("rnotes").value.trim();
+  const m=matchedLevel();
+  const start=typeof m==="number"?`Level ${m+1} (${R.levels[m].name})`:(m==="empty"?"Nothing selected":`Custom, started from Level ${base+1}`);
+  const lines=R.list.filter(it=>Q[it.id]).map(it=>`- ${Q[it.id]} x ${P[it.id].n}${P[it.id].pro?" (licensed pro, quoted separately)":""}`);
+  return `Hi, I'd like service from D&N Automation.\nRoom: ${R.name}\nBuild: ${start}\n\n`+(lines.length?lines.join("\n"):"- (no items yet)")+
+   `\n\nDevices: ${money(c.dev)}\nSetup: ${money(c.setup)}\nEstimated total: ${money(c.total)}`+(c.pro?"\nPlus licensed pro work, quoted separately.":"")+`\n\nName: ${nm}`+(nt?`\nNotes: ${nt}`:"");
+}
+$("lvls").addEventListener("click",e=>{
+  const b=e.target.closest(".lvl");if(!b||!R)return;
+  const l=b.dataset.l;Q=l==="empty"?emptyQ():presetQ(R,+l);if(l!=="empty")base=+l;update();
+});
+$("groups").addEventListener("click",e=>{
+  const b=e.target.closest("[data-d]");if(!b||!R)return;
+  const id=b.closest(".item").dataset.id;Q[id]=Math.max(0,Math.min(9,(Q[id]||0)+(+b.dataset.d)));if(!Q[id])delete Q[id];update();
+});
+["rname2","rnotes"].forEach(i=>$(i).addEventListener("input",()=>R&&update()));
+$("rcopy").addEventListener("click",()=>copyFrom($("rcopy"),$("rmsg")));
+$("reqbtn").addEventListener("click",e=>{e.preventDefault();$("send").scrollIntoView({behavior:"smooth"})});
+
+/* ---------- routing ---------- */
+const HOME_ANCHORS=["top","packages","lights","how","reviews","quote"];
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const r=DATA.rooms.find(x=>x.key===h);
+  if(r){
+    $("home").hidden=true;$("roomview").hidden=false;$("bar").hidden=false;document.body.classList.add("inroom");
+    buildRoom(r);window.scrollTo(0,0);
+  }else{
+    const wasRoom=!$("roomview").hidden;
+    $("home").hidden=false;$("roomview").hidden=true;$("bar").hidden=true;document.body.classList.remove("inroom");
+    R=null;document.title="D&N Automation";
+    const t=HOME_ANCHORS.includes(h)||$(h)?$(h):null;
+    if(t)requestAnimationFrame(()=>t.scrollIntoView());else if(wasRoom)window.scrollTo(0,0);
+  }
+}
+addEventListener("hashchange",route);route();
+</script>
+
+</body></html>
