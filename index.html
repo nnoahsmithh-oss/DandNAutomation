@@ -3,333 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>D&amp;N Automation · Lake Orion</title>
+<title>D&amp;N Automation · Oakland County</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
 <style>
 :root{
-  --paper:#faf9f6;--ink:#1c1b18;--dim:#5c5850;--line:#dcd8ce;--amber:#9a5b00;
+  --bg:#fafafa;--surface:#ffffff;--ink:#111111;--muted:#6b7280;--line:#e5e7eb;
+  --accent:#b45309;--accent-bg:#fffbeb;
+  --sans:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   color-scheme:light
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  padding:0 max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))
+  margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+  padding:0 max(18px,env(safe-area-inset-right,0px)) 72px max(18px,env(safe-area-inset-left,0px));
+  -webkit-font-smoothing:antialiased
 }
 body.inroom{padding-bottom:108px}
-.wrap{max-width:740px;margin:0 auto}
+.wrap{max-width:860px;margin:0 auto}
 a{color:inherit}
+
 header{
-  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;
-  padding:20px 0;border-bottom:1px solid var(--line)
+  position:sticky;top:0;z-index:20;
+  background:rgba(250,250,250,.9);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(18px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(18px,env(safe-area-inset-left,0px)));
+  padding:0 max(18px,env(safe-area-inset-right,0px))
 }
-.brand{font-weight:700;font-size:1.1rem;text-decoration:none}
-.brand span{color:var(--amber)}
-nav{display:flex;flex-wrap:wrap;gap:18px;font-size:.95rem}
-nav a{color:var(--dim);text-decoration:none}
-nav a:hover{color:var(--ink);text-decoration:underline}
+.hdr{max-width:860px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:700;font-size:.95rem;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:99px;background:var(--accent)}
+nav{display:flex;gap:24px;font-size:.88rem;font-weight:500}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink)}
 
-h1{font-size:clamp(1.9rem,4.5vw,2.75rem);line-height:1.12;letter-spacing:-.02em;margin:32px 0 12px}
-h2{font-size:1.35rem;margin:44px 0 14px;padding-top:24px;border-top:1px solid var(--line)}
-p{margin:0 0 12px}
-.muted{color:var(--dim);font-size:.95rem}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+.hero{padding:64px 0 36px}
+.kicker{font-family:var(--mono);font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:clamp(2.2rem,5vw,3.3rem);line-height:1.06;letter-spacing:-.035em;margin:14px 0 16px;font-weight:700;max-width:15ch}
+.lead{color:var(--muted);max-width:52ch;margin:0 0 28px;font-size:1.02rem;line-height:1.65}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
 .btn{
-  display:inline-block;padding:10px 16px;border:1px solid var(--ink);border-radius:4px;
-  background:var(--ink);color:var(--paper);font:600 .95rem/1.2 inherit;text-decoration:none;cursor:pointer
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:11px 18px;border-radius:7px;border:1px solid var(--ink);
+  background:var(--ink);color:#fff;font:600 .9rem/1 var(--sans);
+  text-decoration:none;cursor:pointer;transition:opacity .15s
 }
-.btn.sec{background:transparent;color:var(--ink)}
+.btn:hover{opacity:.88}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:#9ca3af;opacity:1}
 
-.photo{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#e8e5dd;border:1px solid var(--line)}
-.cap{font-size:.84rem;color:var(--dim);margin-top:6px}
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f3f4f6}
+.frame img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.cap{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-top:8px}
 
+section{padding:64px 0 0}
+h2{font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 20px}
+
+.rooms-list{border-top:1px solid var(--line)}
 .room-row{
-  display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start;
-  padding:16px 0;border-top:1px solid var(--line)
+  display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center;
+  padding:22px 0;border-bottom:1px solid var(--line)
 }
-.room-row img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#e8e5dd;border:1px solid var(--line)}
-.room-row h3{margin:0 0 4px;font-size:1.15rem}
-.price{font-weight:600;margin-top:8px}
+.room-row img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;display:block;background:#f3f4f6;border:1px solid var(--line)}
+.room-row h3{margin:0 0 4px;font-size:1.2rem;letter-spacing:-.02em}
+.room-row p{margin:0 0 12px;color:var(--muted);font-size:.94rem}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;font-family:var(--mono);font-size:.82rem}
+.meta b{color:var(--ink)}
+.meta a{color:var(--accent);text-decoration:none;font-weight:600}
+.meta a:hover{text-decoration:underline}
 
-ul.plain,ol.plain{margin:0;padding-left:20px}
-ul.plain li,ol.plain li{margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;border-top:1px solid var(--line);padding-top:24px}
+.spec b{display:block;font-size:.96rem;margin-bottom:4px;letter-spacing:-.01em}
+.spec span{color:var(--muted);font-size:.92rem}
 
-.note-box{margin-top:16px;padding:14px 16px;border-left:3px solid var(--amber);background:#f2efe8;font-size:.95rem}
+.audit{
+  margin-top:28px;padding:14px 16px;border-left:2px solid var(--accent);
+  background:var(--accent-bg);font-size:.92rem;display:flex;flex-wrap:wrap;
+  justify-content:space-between;align-items:center;gap:12px
+}
+.audit code{font-family:var(--mono);font-weight:600;color:var(--accent);font-size:.82rem}
 
-form{display:grid;gap:12px;max-width:520px}
-label{display:grid;gap:4px;font-size:.9rem;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--line);padding-top:24px;counter-reset:n}
+.step-box{counter-increment:n}
+.step-box::before{content:"0" counter(n);font-family:var(--mono);font-size:.76rem;color:var(--accent);font-weight:600;display:block;margin-bottom:6px}
+.step-box p{margin:0;color:var(--muted);font-size:.92rem}
+
+.panel{max-width:540px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:.85rem;font-weight:600}
 input,select,textarea{
-  width:100%;padding:9px 11px;border:1px solid #b8b3a8;border-radius:4px;
-  background:#fff;color:var(--ink);font:400 .96rem/1.4 inherit
-}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-textarea.outbox{min-height:150px;background:#f2efe8;font-size:.9rem}
-
-/* Room builder */
-.back{display:inline-block;margin-top:18px;color:var(--dim);text-decoration:none;font-size:.92rem}
-.lvls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
-.lvl{
-  text-align:left;padding:10px;border:1px solid #b8b3a8;border-radius:4px;
-  background:#fff;color:var(--ink);font:400 .9rem/1.35 inherit;cursor:pointer
-}
-.lvl b{display:block}
-.lvl[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);background:#f2efe8}
-.grp h3{margin:24px 0 6px;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
-.item{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.item .md{display:block;color:var(--dim);font-size:.84rem;font-weight:400}
-.item .ds{grid-column:1;color:var(--dim);font-size:.9rem}
-.pr{font-weight:600;text-align:right;white-space:nowrap}
-.pr small{display:block;font-weight:400;color:var(--dim);font-size:.75rem}
-.stp{display:flex;align-items:center;border:1px solid #b8b3a8;border-radius:4px;background:#fff}
-.stp button{width:34px;height:34px;border:0;background:none;font:600 1.1rem/1 inherit;cursor:pointer;color:var(--ink)}
-.stp output{min-width:24px;text-align:center;font-weight:600}
-
-.bar{
-  position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--ink);
-  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))
-}
-.bar .in{max-width:740px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.bar .tot{font-size:1.35rem;font-weight:700}
-
-footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:.88rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-[hidden]{display:none!important}
-
-@media (max-width:640px){
-  .room-row,.two{grid-template-columns:1fr}
-  .lvls{grid-template-columns:1fr 1fr}
-  .item{grid-template-columns:1fr auto}.item .stp{grid-column:2;grid-row:1}.item .pr{grid-column:1;text-align:left;grid-row:3}.item .ds{grid-column:1/-1}
-}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <a class="brand" href="#top">D<span>&amp;</span>N Automation</a>
-    <nav>
-      <a href="#packages">Rooms</a>
-      <a href="#lights">Modes</a>
-      <a href="#how">Process</a>
-      <a href="#quote">Quote</a>
-    </nav>
-  </header>
-
-  <main id="home">
-    <div id="top">
-      <p class="muted">Lake Orion &amp; Oakland County, MI</p>
-      <h1>Smart lighting that doesn't turn into a weekend project.</h1>
-      <p class="muted">I put in Hue, Lutron, Aqara, and room gear, set up the scenes with you, and test what happens after a power cut so you aren't guessing.</p>
-      <div class="cta">
-        <a class="btn" href="#packages">Pick a room</a>
-        <a class="btn sec" href="#quote">Book a $75–$100 audit</a>
-      </div>
-      <img class="photo" src="bedroom.jpg" alt="Bedroom with warm smart lighting">
-      <p class="cap">Mockup photo while I build out a local gallery of Oakland County jobs.</p>
-    </div>
-
-    <section id="packages">
-      <h2>Rooms &amp; estimates</h2>
-      <div id="homerooms"></div>
-      <p class="cap">Open any room to swap parts, start from zero, or copy a quote list.</p>
-    </section>
-
-    <section id="lights">
-      <h2>Everyday modes</h2>
-      <ul class="plain">
-        <li><b>Bright / cleanup:</b> Full white so you can actually see the floor.</li>
-        <li><b>Slow wake:</b> Gradual ramp before your alarm instead of a phone siren.</li>
-        <li><b>Late night:</b> Low warm or red glow for hallways and bedrooms.</li>
-        <li><b>Games &amp; movies:</b> One tap to dim down or match the TV.</li>
-      </ul>
-      <div class="note-box">
-        <b>Audit &amp; walkthrough: $75–$100 flat.</b> Comes off the install if you book within 14 days.
-      </div>
-    </section>
-
-    <section id="how">
-      <h2>How it goes</h2>
-      <ol class="plain">
-        <li>Walk through the room (in person around Lake Orion/Rochester or on video) and see what switches/Wi-Fi you already have.</li>
-        <li>Install and wire the plug-and-play gear, label what matters, and run a power-cycle check.</li>
-        <li>Show you and anyone else in the house the one or two buttons you actually need.</li>
-      </ol>
-    </section>
-
-    <section id="reviews">
-      <h2>Reviews</h2>
-      <div id="testi"></div>
-    </section>
-
-    <section id="quote">
-      <h2>Ask for a quote</h2>
-      <form id="qf">
-        <div class="two">
-          <label for="room">Room<select id="room"></select></label>
-          <label for="level">Starting tier<select id="level"><option>Level 1</option><option>Level 2</option><option>Level 3</option><option>Not sure yet</option></select></label>
-        </div>
-        <label for="name">Name<input id="name" autocomplete="name"></label>
-        <label for="notes">Town / notes<textarea id="notes" rows="3" placeholder="Lake Orion, Clarkston, Troy... what's annoying you right now"></textarea></label>
-        <div><button class="btn" type="submit">Build text to send</button></div>
-      </form>
-      <div id="out" hidden style="margin-top:16px;max-width:520px">
-        <label for="msg">Copy &amp; text/email<textarea id="msg" class="outbox" readonly></textarea></label>
-        <div style="margin-top:8px"><button class="btn sec" id="copy" type="button">Copy</button></div>
-        <p class="muted" id="where" style="margin-top:8px"></p>
-      </div>
-    </section>
-  </main>
-
-  <main id="roomview" hidden>
-    <a class="back" href="#packages">← Back to rooms</a>
-    <h1 id="rname"></h1>
-    <p class="muted" id="rblurb"></p>
-    <img class="photo" id="rimg" alt="" style="margin-top:16px">
-    <p class="cap">Reference image only; actual layout depends on your outlets and trim.</p>
-
-    <h2>1. Starting tier</h2>
-    <div class="lvls" id="lvls"></div>
-    <p class="muted" id="lnote"></p>
-
-    <h2>2. Adjust counts</h2>
-    <div id="groups"></div>
-
-    <div id="send">
-      <h2>3. Copy your request</h2>
-      <p class="muted">Estimates only. Audit is $75–$100 flat (credited toward install within 14 days).</p>
-      <form id="rf" onsubmit="return false">
-        <label for="rname2">Name<input id="rname2" autocomplete="name"></label>
-        <label for="rnotes">Area &amp; notes<textarea id="rnotes" rows="3" placeholder="City/area, client-supplied gear, timing"></textarea></label>
-      </form>
-      <label for="rmsg" style="margin-top:14px;max-width:520px">Quote summary<textarea id="rmsg" class="outbox" readonly></textarea></label>
-      <div style="margin-top:8px"><button class="btn" id="rcopy" type="button">Copy quote</button></div>
-      <p class="muted" id="rwhere" style="margin-top:8px"></p>
-    </div>
-  </main>
-
-  <footer>
-    <span>D&amp;N Automation · Lake Orion, MI</span>
-    <span id="contactline"></span>
-  </footer>
-</div>
-
-<div class="bar" id="bar" hidden>
-  <div class="in">
-    <div><div class="tot" id="tot">$0</div><div class="muted" id="sub" style="font-size:.82rem"></div></div>
-    <a class="btn" href="#send">Jump to quote</a>
-  </div>
-</div>
-
-<script>
-const CONFIG={ phone:"", email:"" };
-const RATE=75;
-const AUDIT_LINE="Audit: $75–$100 flat (credited toward install if booked within 14 days).";
-const TESTIMONIALS=[];
-const DATA={"P":{"hue_wc":{"n":"Philips Hue White & Color Ambiance A19","m":"E26, 1100 lm","p":45,"h":0.1,"pro":0,"g":"Lights"},"caseta_kit":{"n":"Lutron Caseta Dimmer + Pico Kit","m":"P-PKG1W-WH-R","p":74.95,"h":0,"pro":1,"g":"Controls and hubs"},"caseta_bridge":{"n":"Lutron Caseta Smart Bridge","m":"L-BDG2-WH","p":80,"h":0.3,"pro":0,"g":"Controls and hubs"},"kasa":{"n":"TP-Link Kasa Smart Plug Mini","m":"KP125M, Matter","p":12,"h":0.1,"pro":0,"g":"Controls and hubs"},"hue_strip":{"n":"Philips Hue Lightstrip Plus","m":"2 m, White & Color","p":70,"h":0.5,"pro":0,"g":"Lights"},"hue_bridge":{"n":"Philips Hue Bridge","m":"Ethernet to router","p":60,"h":0.3,"pro":0,"g":"Controls and hubs"},"hue_motion":{"n":"Philips Hue Motion Sensor","m":"Indoor, battery","p":40,"h":0.2,"pro":0,"g":"Sensors"},"caseta_shade":{"n":"Lutron Caseta Smart Shade","m":"Blackout roller","p":429,"h":0.75,"pro":0,"g":"Extras"},"echo_hub":{"n":"Amazon Echo Hub","m":"8-inch panel","p":180,"h":0.5,"pro":0,"g":"Controls and hubs"},"fp2":{"n":"Aqara Presence Sensor FP2","m":"mmWave radar","p":85,"h":0.4,"pro":0,"g":"Sensors"},"era100":{"n":"Sonos Era 100","m":"Wi-Fi speaker","p":219,"h":0.5,"pro":0,"g":"Sound and screens"},"hue_wa":{"n":"Philips Hue White Ambiance A19","m":"Tunable white","p":30,"h":0.1,"pro":0,"g":"Lights"},"nest_hub":{"n":"Google Nest Hub (2nd gen)","m":"7-inch display","p":99.99,"h":0.4,"pro":0,"g":"Controls and hubs"},"nano":{"n":"Nanoleaf Shapes Hexagons","m":"7-panel starter","p":200,"h":1,"pro":0,"g":"Lights"},"tv55":{"n":"55-inch 4K TV","m":"TCL QM or client TV","p":350,"h":1,"pro":0,"g":"Sound and screens"},"mount":{"n":"Sanus VLF728 mount","m":"Full-motion","p":80,"h":1.5,"pro":0,"g":"Sound and screens"},"yam":{"n":"Yamaha SR-B40A soundbar","m":"With wireless sub","p":350,"h":1,"pro":0,"g":"Sound and screens"},"govee":{"n":"Govee TV Backlight 3","m":"Camera sync","p":109.99,"h":0.75,"pro":0,"g":"Lights"},"tv75":{"n":"75-inch 4K TV","m":"TCL QM or client TV","p":650,"h":1.5,"pro":0,"g":"Sound and screens"},"avr670":{"n":"Denon AVR-S670H","m":"5.2ch receiver","p":500,"h":2,"pro":0,"g":"Sound and screens"},"klipsch":{"n":"Klipsch Reference Theater Pack","m":"5.1 speakers","p":500,"h":2.5,"pro":0,"g":"Sound and screens"},"hue_sync75":{"n":"Hue Sync Box 8K + gradient strip","m":"75-inch bundle","p":679.23,"h":1.5,"pro":0,"g":"Lights"},"epson":{"n":"Epson Home Cinema 3800","m":"4K projector","p":1300,"h":3,"pro":0,"g":"Sound and screens"},"screen":{"n":"Elite Screens Aeon 100-inch","m":"Fixed frame","p":600,"h":2,"pro":0,"g":"Sound and screens"},"avr770":{"n":"Denon AVR-S770H","m":"7.2ch receiver","p":700,"h":2,"pro":0,"g":"Sound and screens"},"klipsch_atmos":{"n":"Klipsch R-40SA Atmos","m":"Pair","p":300,"h":1.5,"pro":0,"g":"Sound and screens"},"gik":{"n":"GIK Acoustics 242 panels","m":"Wall absorption","p":120,"h":0.3,"pro":0,"g":"Sound and screens"},"rack":{"n":"Wall AV rack & cable kit","m":"Concealed run","p":250,"h":3,"pro":0,"g":"Sound and screens"},"pendant":{"n":"Pendant fixtures (client pick)","m":"Fits Hue A19","p":150,"h":0,"pro":1,"g":"Lights"},"moen_det":{"n":"Moen Smart Water Detector","m":"Leak sensor","p":50,"h":0.3,"pro":0,"g":"Sensors"},"moen_faucet":{"n":"Moen Arbor touchless faucet","m":"MotionSense","p":450,"h":0,"pro":1,"g":"Extras"},"moen_flo":{"n":"Moen Flo Smart Water Shutoff","m":"Main valve","p":500,"h":0,"pro":1,"g":"Extras"},"sonos_amp":{"n":"Sonos Amp","m":"Ceiling amp","p":699,"h":1,"pro":0,"g":"Sound and screens"},"sonance":{"n":"Sonos Architectural ceiling pair","m":"In-ceiling","p":500,"h":2.5,"pro":0,"g":"Sound and screens"}},"rooms":[{"key":"bedroom","name":"Bedroom","headline":"Bedroom","blurb":"Warm lamps, bedside remote, optional shade and under-bed night glow.","img":"bedroom-dim.jpg","homeText":"Slow morning ramps, warm night dimming, and power-on checks.","levels":[{"name":"Essential","note":"Starter setup with scenes.","items":[["hue_wc",4],["caseta_kit",1],["caseta_bridge",1],["kasa",2]]},{"name":"Enhanced","note":"Adds strips, bridge, motion, and shade.","items":[["hue_wc",4],["caseta_kit",1],["caseta_bridge",1],["kasa",2],["hue_strip",2],["hue_bridge",1],["hue_motion",1],["caseta_shade",1]]},{"name":"Premium","note":"Full room controls, presence, and audio.","items":[["hue_wc",4],["caseta_kit",1],["caseta_bridge",1],["kasa",2],["hue_strip",2],["hue_bridge",1],["hue_motion",1],["caseta_shade",1],["echo_hub",1],["fp2",1],["era100",2],["hue_strip",3]]}],"list":[{"id":"hue_wc","desc":"Lamps and overhead.","lvl":1},{"id":"caseta_kit","desc":"Wall dimmer + remote.","lvl":1},{"id":"caseta_bridge","desc":"App and voice link.","lvl":1},{"id":"kasa","desc":"Fan or charger schedule.","lvl":1},{"id":"hue_strip","desc":"Headboard / under-bed.","lvl":2},{"id":"hue_bridge","desc":"Schedules and scenes.","lvl":2},{"id":"hue_motion","desc":"Night path trigger.","lvl":2},{"id":"caseta_shade","desc":"Blackout roller.","lvl":2},{"id":"echo_hub","desc":"Wall panel.","lvl":3},{"id":"fp2","desc":"Room presence.","lvl":3},{"id":"era100","desc":"Stereo pair.","lvl":3},{"id":"hue_wa","desc":"Tunable white.","lvl":0},{"id":"nest_hub","desc":"Bedside screen.","lvl":0},{"id":"nano","desc":"Accent panels.","lvl":0}]},{"key":"man-cave","name":"Man Cave","headline":"Man Cave","blurb":"TV, mount, sound, and bias lighting wired cleanly.","img":"mancave.jpg","homeText":"Game-day scenes, TV sync, and cleaner cable runs.","levels":[{"name":"Essential","note":"TV, mount, soundbar, and bias strip.","items":[["tv55",1],["mount",1],["yam",1],["govee",1],["kasa",2]]},{"name":"Enhanced","note":"75-inch, receiver, 5.1, and Hue sync.","items":[["mount",1],["kasa",2],["tv75",1],["avr670",1],["klipsch",1],["hue_sync75",1],["hue_strip",4],["echo_hub",1],["hue_bridge",1]]},{"name":"Premium","note":"Projector, screen, Atmos, and rack.","items":[["kasa",2],["klipsch",1],["hue_sync75",1],["hue_strip",4],["echo_hub",1],["epson",1],["screen",1],["avr770",1],["klipsch_atmos",1],["gik",6],["nano",1],["caseta_shade",1],["rack",1],["hue_bridge",1]]}],"list":[{"id":"tv55","desc":"55-inch 4K.","lvl":1},{"id":"mount","desc":"Full-motion.","lvl":1},{"id":"yam","desc":"Soundbar + sub.","lvl":1},{"id":"govee","desc":"Backlight.","lvl":1},{"id":"kasa","desc":"Console plugs.","lvl":1},{"id":"tv75","desc":"75-inch 4K.","lvl":2},{"id":"avr670","desc":"5.2 receiver.","lvl":2},{"id":"klipsch","desc":"5.1 pack.","lvl":2},{"id":"hue_sync75","desc":"HDMI sync.","lvl":2},{"id":"hue_strip","desc":"Cove strips.","lvl":2},{"id":"echo_hub","desc":"Wall control.","lvl":2},{"id":"hue_bridge","desc":"Hue hub.","lvl":2},{"id":"epson","desc":"4K projector.","lvl":3},{"id":"screen","desc":"100-inch frame.","lvl":3},{"id":"avr770","desc":"7.2 Atmos.","lvl":3},{"id":"klipsch_atmos","desc":"Height pair.","lvl":3},{"id":"gik","desc":"Acoustic panels.","lvl":3},{"id":"nano","desc":"Wall hexes.","lvl":3},{"id":"caseta_shade","desc":"Blackout shade.","lvl":3},{"id":"rack","desc":"Wall rack.","lvl":3},{"id":"hue_wc","desc":"Extra bulb.","lvl":0},{"id":"hue_motion","desc":"Entry trigger.","lvl":0},{"id":"nest_hub","desc":"Desk screen.","lvl":0}]},{"key":"kitchen","name":"Kitchen","headline":"Kitchen","blurb":"Under-cabinet strips, timers, and leak sensors.","img":"kitchen.jpg","homeText":"Counter light, voice timers, and sink leak alerts.","levels":[{"name":"Essential","note":"Strips, bridge, display, plugs.","items":[["hue_strip",2],["hue_bridge",1],["nest_hub",1],["kasa",2]]},{"name":"Enhanced","note":"Adds pendants, panel, and leak sensors.","items":[["hue_strip",2],["hue_bridge",1],["nest_hub",1],["kasa",2],["pendant",2],["hue_wa",2],["echo_hub",1],["moen_det",3],["moen_faucet",1]]},{"name":"Premium","note":"Adds shutoff valve and ceiling audio.","items":[["hue_strip",2],["hue_bridge",1],["nest_hub",1],["kasa",2],["pendant",2],["hue_wa",2],["echo_hub",1],["moen_det",3],["moen_faucet",1],["hue_strip",4],["hue_motion",1],["moen_flo",1],["sonos_amp",1],["sonance",1]]}],"list":[{"id":"hue_strip","desc":"Under-cabinet.","lvl":1},{"id":"hue_bridge","desc":"Hub.","lvl":1},{"id":"nest_hub","desc":"Timers & recipes.","lvl":1},{"id":"kasa","desc":"Coffee/appliances.","lvl":1},{"id":"pendant","desc":"Island fixtures.","lvl":2},{"id":"hue_wa","desc":"Pendant bulbs.","lvl":2},{"id":"echo_hub","desc":"Wall panel.","lvl":2},{"id":"moen_det","desc":"Leak pods.","lvl":2},{"id":"moen_faucet","desc":"Touchless sink.","lvl":2},{"id":"hue_motion","desc":"Pantry light.","lvl":3},{"id":"moen_flo","desc":"Main shutoff.","lvl":3},{"id":"sonos_amp","desc":"Amp.","lvl":3},{"id":"sonance","desc":"Ceiling pair.","lvl":3},{"id":"hue_wc","desc":"Color bulb.","lvl":0},{"id":"fp2","desc":"Presence.","lvl":0},{"id":"caseta_kit","desc":"Dimmer kit.","lvl":0},{"id":"era100","desc":"Speaker.","lvl":0}]}]};
-
-const $=id=>document.getElementById(id);
-const money=n=>"$"+Math.round(n).toLocaleString("en-US");
-const P=DATA.P, GROUPS=["Lights","Controls and hubs","Sensors","Sound and screens","Extras"];
-
-function calc(q){
-  let dev=0,hrs=0,pro=0;
-  for(const id in q){const n=q[id]||0;if(!n)continue;dev+=P[id].p*n;if(P[id].pro)pro+=n;else hrs+=P[id].h*n;}
-  const d=Math.round(dev),s=Math.round(hrs*RATE);
-  return {dev:d,setup:s,total:d+s,pro};
-}
-const presetQ=(room,l)=>{const o={};room.levels[l].items.forEach(([id,q])=>o[id]=q);return o};
-const emptyQ=()=>({});
-const sameQ=(a,b)=>{const k=new Set([...Object.keys(a),...Object.keys(b)]);for(const i of k)if((a[i]||0)!==(b[i]||0))return false;return true};
-
-$("homerooms").innerHTML=DATA.rooms.map(r=>{
-  const c0=calc(presetQ(r,0));
-  return `<div class="room-row">
-    <a href="#${r.key}"><img src="${r.img}" alt="${r.name}" loading="lazy"></a>
-    <div>
-      <h3>${r.name}</h3>
-      <p class="muted">${r.homeText}</p>
-      <p class="price">From ${money(c0.total)} <span class="muted" style="font-weight:400">· Level 1 est.</span></p>
-      <a href="#${r.key}">Open ${r.name.toLowerCase()} builder</a>
-    </div>
-  </div>`;
-}).join("");
-
-$("room").innerHTML=DATA.rooms.map(r=>`<option>${r.name}</option>`).join("")+"<option>Other</option>";
-$("testi").innerHTML=TESTIMONIALS.length
-  ? TESTIMONIALS.map(t=>`<p>“${t.text}” — <span class="muted">${t.who}</span></p>`).join("")
-  : `<p class="muted">No reviews posted yet. Early Oakland County jobs get a discount on setup time.</p>`;
-
-const contact=[CONFIG.phone,CONFIG.email].filter(Boolean).join(" · ");
-$("contactline").textContent=contact;
-const whereTxt=contact?("Send to "+contact+"."):"Copy and text or email this over.";
-$("where").textContent=whereTxt;$("rwhere").textContent=whereTxt;
-
-$("qf").addEventListener("submit",e=>{
-  e.preventDefault();
-  const nm=$("name").value.trim()||"(name)",nt=$("notes").value.trim();
-  $("msg").value=`D&N Automation quote request\nRoom: ${$("room").value}\nTier: ${$("level").value}\nName: ${nm}\n${AUDIT_LINE}`+(nt?`\nNotes: ${nt}`:"");
-  $("out").hidden=false;
-});
-async function copyFrom(btn,ta){try{await navigator.clipboard.writeText(ta.value);btn.textContent="Copied"}catch(_){ta.removeAttribute("readonly");ta.select();btn.textContent="Select & copy"}}
-$("copy").addEventListener("click",()=>copyFrom($("copy"),$("msg")));
-
-let R=null,Q={},base=0,picked=null;
-function buildRoom(r){
-  R=r;Q=presetQ(r,0);base=0;picked=0;
-  $("rname").textContent=r.headline;$("rblurb").textContent=r.blurb;
-  document.title=r.name+" · D&N Automation";
-  $("lvls").innerHTML=r.levels.map((L,i)=>`<button type="button" class="lvl" data-l="${i}" aria-pressed="false"><b>Level ${i+1}</b>${L.name}<div class="price" data-t="${i}"></div></button>`).join("")
-    +`<button type="button" class="lvl" data-l="empty" aria-pressed="false"><b>Custom</b>Start blank<div class="price">$0</div></button>`;
-  const byG={};r.list.forEach(it=>{(byG[P[it.id].g]=byG[P[it.id].g]||[]).push(it)});
-  $("groups").innerHTML=GROUPS.filter(g=>byG[g]).map(g=>`<div class="grp"><h3>${g}</h3>`+byG[g].map(it=>{
-    const p=P[it.id];
-    const tag=it.lvl?`Level ${it.lvl}+`:"Add-on";
-    return `<div class="item" data-id="${it.id}">
-      <div><b>${p.n}</b><span class="md">${p.m} · ${tag}${p.pro?" · pro wiring separate":""}</span></div>
-      <div class="pr">${money(p.p)}<small>each</small></div>
-      <div class="stp"><button type="button" data-d="-1" aria-label="Remove ${p.n}">−</button><output>0</output><button type="button" data-d="1" aria-label="Add ${p.n}">+</button></div>
-      <div class="ds">${it.desc}</div>
-    </div>`;
-  }).join("")+`</div>`).join("");
-  $("lvls").querySelectorAll("[data-t]").forEach(el=>el.textContent=money(calc(presetQ(r,+el.dataset.t)).total));
-  update();
-}
-function setImg(){
-  const i=(typeof picked==="number"?picked:base)+1;
-  $("rimg").src=`${R.key}-${i}.jpg`;
-  $("rimg").alt=`${R.name} level ${i}`;
-}
-function matchedLevel(){for(let i=0;i<3;i++)if(sameQ(Q,presetQ(R,i)))return i;return Object.keys(Q).every(k=>!Q[k])?"empty":null}
-function update(){
-  document.querySelectorAll(".item").forEach(el=>{const n=Q[el.dataset.id]||0;el.querySelector("output").textContent=n;el.classList.toggle("on",n>0);el.querySelector('[data-d="-1"]').disabled=n<=0;el.querySelector('[data-d="1"]').disabled=n>=9});
-  const m=matchedLevel();
-  document.querySelectorAll(".lvl").forEach(b=>b.setAttribute("aria-pressed",String(m!==null&&String(m)===b.dataset.l)));
-  if(typeof m==="number"){base=m;picked=m}else if(m==="empty"){picked="empty"}else{picked=null}
-  $("lnote").textContent=typeof m==="number"?R.levels[m].note:(m==="empty"?"Blank list.":"Edited from a preset.");
-  setImg();
-  const c=calc(Q);
-  $("tot").textContent=money(c.total);
-  $("sub").textContent=`Gear ${money(c.dev)} + setup ${money(c.setup)}`+(c.pro?" + pro wiring":"");
-  $("rmsg").value=summary(c);
-}
-function summary(c){
-  const nm=$("rname2").value.trim()||"(name)",nt=$("rnotes").value.trim();
-  const m=matchedLevel();
-  const start=typeof m==="number"?`Level ${m+1} (${R.levels[m].name})`:(m==="empty"?"Blank":`Custom from Level ${base+1}`);
-  const lines=R.list.filter(it=>Q[it.id]).map(it=>`- ${Q[it.id]}x ${P[it.id].n}${P[it.id].pro?" (pro separate)":""}`);
-  return [`D&N Automation — ${R.name}`,`Start: ${start}`,lines.length?lines.join("\n"):"No items",`Est: ${money(c.total)} (${money(c.dev)} gear + ${money(c.setup)} setup)`,AUDIT_LINE,`Name: ${nm}`,nt?`Notes: ${nt}`:""].filter(Boolean).join("\n");
-}
-$("lvls").addEventListener("click",e=>{const b=e.target.closest(".lvl");if(!b)return;const k=b.dataset.l;if(k==="empty"){Q=emptyQ();picked="empty"}else{const i=+k;Q=presetQ(R,i);base=i;picked=i}update()});
-$("groups").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;const id=b.closest(".item").dataset.id,d=+b.dataset.d,n=Math.max(0,Math.min(9,(Q[id]||0)+d));if(n)Q[id]=n;else delete Q[id];update()});
-$("rname2").addEventListener("input",()=>{if(R)$("rmsg").value=summary(calc(Q))});
-$("rnotes").addEventListener("input",()=>{if(R)$("rmsg").value=summary(calc(Q))});
-$("rcopy").addEventListener("click",()=>copyFrom($("rcopy"),$("rmsg")));
-
-function route(){
-  const h=(location.hash||"").replace(/^#/,"");
-  const r=DATA.rooms.find(x=>x.key===h);
-  if(r){$("home").hidden=true;$("roomview").hidden=false;$("bar").hidden=false;document.body.classList.add("inroom");buildRoom(r);window.scrollTo(0,0)}
-  else{R=null;$("roomview").hidden=true;$("home").hidden=false;$("bar").hidden=true;document.body.classList.remove("inroom");document.title="D&N Automation · Lake Orion"}
-}
-window.addEventListener("hashchange",route);
-route();
-</script>
-</body>
-</html>
+  width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:7px;
+  background:#fff;color:var(--ink);font:400 .94rem/1.45 var(--sans);transition:
